@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amar store | متجر الأزياء والعناية النسائية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body{font-family:'Cairo',sans-serif;background:#f7f7f7;color:#222}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.badge-flash{background:linear-gradient(90deg,#ff3b30 0%,#ff9500 100%)}
+</style>
+</head>
+<body class="pb-20 md:pb-0">
+
+<header class="sticky top-0 z-40 bg-white shadow-sm border-b border-gray-100">
+<div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+<a href="#top" onclick="filterCategory('all')" class="text-2xl sm:text-3xl font-black text-black flex items-center gap-1 shrink-0">
+Amar <span class="text-rose-600 text-lg sm:text-xl font-extrabold">store</span>
+</a>
+<div class="flex-1 max-w-xl relative">
+<input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="ابحثي عن فساتين، كريمات، إكسسوارات..." class="w-full bg-gray-100 focus:bg-white border border-transparent focus:border-black text-sm rounded-full py-2 pr-4 pl-10 outline-none">
+<button onclick="handleSearch()" class="absolute left-1 top-1/2 -translate-y-1/2 bg-black text-white w-8 h-8 rounded-full flex items-center justify-center text-xs"><i class="fas fa-search"></i></button>
+</div>
+<div class="flex items-center gap-3 text-gray-800 shrink-0">
+<button onclick="toggleWishlistView()" class="relative hover:text-rose-600"><i class="far fa-heart text-xl"></i><span id="wishlistCount" class="absolute -top-2 -right-2 bg-rose-600 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span></button>
+<button onclick="toggleCart()" class="relative hover:text-black"><i class="fas fa-shopping-bag text-xl"></i><span id="cartCount" class="absolute -top-2 -right-2 bg-black text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span></button>
+</div>
+</div>
+<nav class="border-t border-gray-100 bg-white">
+<div class="max-w-7xl mx-auto px-4 flex items-center gap-5 overflow-x-auto no-scrollbar py-2.5 text-sm font-bold whitespace-nowrap" id="categoryNav">
+<button onclick="filterCategory('all',true)" data-cat="all" class="cat-btn text-black border-b-2 border-black pb-1">الكل</button>
+<button onclick="filterCategory('dresses',true)" data-cat="dresses" class="cat-btn text-gray-500 hover:text-black pb-1">فساتين</button>
+<button onclick="filterCategory('creams',true)" data-cat="creams" class="cat-btn text-gray-500 hover:text-black pb-1">✨ كريمات وعناية</button>
+<button onclick="filterCategory('accessories',true)" data-cat="accessories" class="cat-btn text-gray-500 hover:text-black pb-1">إكسسوارات</button>
+<button onclick="filterCategory('tops',true)" data-cat="tops" class="cat-btn text-gray-500 hover:text-black pb-1">بلوزات</button>
+<button onclick="filterCategory('sets',true)" data-cat="sets" class="cat-btn text-gray-500 hover:text-black pb-1">أطقم</button>
+<button onclick="filterCategory('bags',true)" data-cat="bags" class="cat-btn text-gray-500 hover:text-black pb-1">شنط</button>
+<button onclick="filterCategory('shoes',true)" data-cat="shoes" class="cat-btn text-gray-500 hover:text-black pb-1">أحذية</button>
+<button onclick="filterCategory('sale',true)" data-cat="sale" class="cat-btn text-rose-600 pb-1"><i class="fas fa-bolt"></i> تخفيضات</button>
+</div>
+</nav>
+</header>
+
+<main id="top" class="max-w-7xl mx-auto px-3 sm:px-4 pt-4">
+<section class="rounded-xl overflow-hidden bg-gradient-to-l from-rose-100 via-pink-50 to-amber-50 mb-5 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 items-center">
+<div class="p-5 sm:p-8 text-right space-y-2.5">
+<span class="inline-block bg-black text-white text-xs font-bold px-3 py-1 rounded-full">تشكيلة 2026 الجديدة</span>
+<h1 class="text-2xl sm:text-4xl font-black text-gray-900 leading-tight">أناقتك وجمالك مع <span class="text-rose-600">Amar store</span></h1>
+<p class="text-gray-600 text-xs sm:text-sm">أحدث الأزياء النسائية ومنتجات العناية بالبشرة والإكسسوارات بأفضل الأسعار والدفع عند الاستلام.</p>
+<div class="pt-1 flex flex-wrap gap-2">
+<button onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})" class="bg-black text-white font-bold px-5 py-2 text-xs sm:text-sm">تسوقي الآن</button>
+<button onclick="filterCategory('creams',true)" class="bg-white text-black border border-black font-bold px-5 py-2 text-xs sm:text-sm">قسم الكريمات</button>
+</div>
+</div>
+<div class="h-52 sm:h-72 overflow-hidden">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Amar store" class="w-full h-full object-cover">
+</div>
+</div>
+</section>
+<section class="bg-white rounded-xl p-4 mb-5 shadow-sm border border-gray-100">
+<div class="flex items-center justify-between mb-3 border-b pb-2.5">
+<div class="flex items-center gap-2">
+<h2 class="text-base sm:text-lg font-black"><i class="fas fa-bolt text-amber-500"></i> عروض خاطفة</h2>
+<div class="flex items-center gap-1 text-xs font-bold">
+<span class="bg-black text-white px-1.5 py-0.5 rounded" id="hours">05</span>:
+<span class="bg-black text-white px-1.5 py-0.5 rounded" id="minutes">42</span>:
+<span class="bg-black text-white px-1.5 py-0.5 rounded" id="seconds">19</span>
+</div>
+</div>
+<button onclick="filterCategory('sale',true)" class="text-xs font-bold text-gray-600">عرض الكل <i class="fas fa-chevron-left text-[10px]"></i></button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="flashSaleGrid"></div>
+</section>
+
+<section id="productsSection" class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-lg shadow-sm">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-gray-800" id="currentCategoryTitle">جميع المنتجات</span>
+<span class="text-xs text-gray-400" id="productsCountLabel">(50 منتج)</span>
+</div>
+<select id="sortSelect" onchange="renderProducts()" class="text-xs font-bold bg-gray-100 rounded px-3 py-1.5 outline-none">
+<option value="featured">الأكثر رواجاً</option>
+<option value="price-low">السعر: الأقل للأعلى</option>
+<option value="price-high">السعر: الأعلى للأقل</option>
+<option value="discount">أعلى خصم</option>
+</select>
+</section>
+
+<section class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4 mb-10" id="productsGrid"></section>
+</main>
+
+<footer class="bg-white border-t border-gray-200 pt-8 pb-8 mt-10">
+<div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+<div>
+<h3 class="text-2xl font-black mb-2">Amar <span class="text-rose-600">store</span></h3>
+<p class="text-gray-500 text-xs leading-relaxed">متجرك المتكامل للأزياء النسائية العصرية ومنتجات العناية بالبشرة والإكسسوارات مع خدمة الدفع عند الاستلام.</p>
+</div>
+<div>
+<h4 class="font-bold mb-2">خدمة العملاء</h4>
+<ul class="space-y-1.5 text-xs text-gray-500">
+<li>سياسة الاستبدال والاسترجاع خلال 14 يوم</li>
+<li>توصيل سريع لجميع المحافظات</li>
+<li>الدفع عند الاستلام بعد المعاينة</li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-2">تواصلي معنا</h4>
+<div class="flex gap-3 text-lg text-gray-600 mb-2">
+<a href="https://www.facebook.com/share/19c9G8oz3q/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600"><i class="fab fa-facebook"></i></a>
+<a href="#top" class="hover:text-pink-600"><i class="fab fa-instagram"></i></a>
+<a href="#top" class="hover:text-black"><i class="fab fa-tiktok"></i></a>
+<a href="#top" class="hover:text-green-600"><i class="fab fa-whatsapp"></i></a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 mt-6 pt-5 border-t border-gray-100 text-center space-y-3">
+<p class="text-xs text-gray-400">© 2026 Amar store. جميع الحقوق محفوظة.</p>
+<div>
+<a href="https://www.facebook.com/share/19c9G8oz3q/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-extrabold text-white bg-blue-600 hover:bg-blue-700 transition px-5 py-2.5 rounded-full shadow">
+<i class="fab fa-facebook"></i>
+<span>تصميم واداره عمار احمد جمال</span>
+</a>
+</div>
+</div>
+</footer>
+<div class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 flex justify-around items-center py-2 z-30 md:hidden text-xs">
+<button onclick="filterCategory('all',true)" class="flex flex-col items-center text-black font-bold"><i class="fas fa-home text-base mb-0.5"></i><span>الرئيسية</span></button>
+<button onclick="focusSearch()" class="flex flex-col items-center text-gray-500 hover:text-black"><i class="fas fa-search text-base mb-0.5"></i><span>بحث</span></button>
+<button onclick="toggleWishlistView()" class="flex flex-col items-center text-gray-500"><i class="far fa-heart text-base mb-0.5"></i><span>المفضلة</span></button>
+<button onclick="toggleCart()" class="flex flex-col items-center text-gray-500"><i class="fas fa-shopping-bag text-base mb-0.5"></i><span>الحقيبة</span></button>
+</div>
+
+<div id="productModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+<div class="bg-white rounded-xl max-w-xl w-full overflow-hidden shadow-2xl relative">
+<button onclick="closeProductModal()" class="absolute top-3 left-3 bg-gray-100 w-8 h-8 rounded-full flex items-center justify-center z-10"><i class="fas fa-times"></i></button>
+<div class="grid grid-cols-1 md:grid-cols-2">
+<div class="h-64 md:h-80 bg-gray-100"><img id="modalImg" src="" alt="" class="w-full h-full object-cover"></div>
+<div class="p-5 flex flex-col justify-between">
+<div>
+<span id="modalBadge" class="inline-block bg-rose-100 text-rose-600 text-xs font-bold px-2 py-0.5 rounded mb-1"></span>
+<h3 id="modalTitle" class="text-lg font-bold mb-1"></h3>
+<div class="flex items-center gap-2 mb-3"><span id="modalPrice" class="text-xl font-black text-rose-600"></span><span id="modalOldPrice" class="text-xs text-gray-400 line-through"></span></div>
+<p id="modalDesc" class="text-xs text-gray-600 mb-3"></p>
+<div class="mb-3"><span class="block text-xs font-bold mb-1.5" id="modalOptionLabel">اختاري المقاس:</span><div class="flex gap-2 flex-wrap" id="modalSizes"></div></div>
+</div>
+<button onclick="addFromModal()" class="w-full bg-black text-white font-bold py-2.5 rounded text-sm">أضيفي إلى الحقيبة</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="cartDrawer" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
+<div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+<div class="p-4 border-b flex items-center justify-between"><h3 class="font-black text-lg">حقيبة التسوق</h3><button onclick="toggleCart()" class="text-xl"><i class="fas fa-times"></i></button></div>
+<div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+<div class="p-4 border-t bg-gray-50 space-y-3">
+<div class="flex gap-2"><input type="text" id="promoInput" placeholder="كود الخصم: WELCOME20" class="flex-1 text-xs border rounded px-3 py-2"><button onclick="applyPromo()" class="bg-gray-800 text-white text-xs font-bold px-4 py-2 rounded">تطبيق</button></div>
+<p id="promoMessage" class="text-xs hidden"></p>
+<div class="space-y-1 text-sm">
+<div class="flex justify-between"><span>المجموع:</span><span id="cartSubtotal">0 ج.م</span></div>
+<div class="flex justify-between text-green-600 hidden" id="discountRow"><span>الخصم:</span><span id="cartDiscount">-0 ج.م</span></div>
+<div class="flex justify-between font-black text-base pt-2 border-t"><span>الإجمالي:</span><span id="cartTotal" class="text-rose-600">0 ج.م</span></div>
+</div>
+<button onclick="checkoutOrder()" class="w-full bg-black text-white font-bold py-3 rounded">إتمام الطلب (الدفع عند الاستلام)</button>
+</div>
+</div>
+</div>
+
+<div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-black text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-lg z-50 hidden">تمت الإضافة!</div>
+
+<script>
+const imgs={
+d1:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=500&q=80",
+d2:"https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=500&q=80",
+d3:"https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=500&q=80",
+d4:"https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80",
+c1:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80",
+c2:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=500&q=80",
+c3:"https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=500&q=80",
+c4:"https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=500&q=80",
+a1:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=500&q=80",
+a2:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=500&q=80",
+a3:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80",
+t1:"https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=500&q=80",
+t2:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",
+s1:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=500&q=80",
+s2:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80",
+b1:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80",
+b2:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=500&q=80",
+sh1:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80",
+sh2:"https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80"
+};
+
+const seed=[
+
+["فستان سهرة ستان ناعم بكسرات","dresses",650,950,imgs.d1,["S","M","L","XL"],"فستان ستان فاخر بقصة انسيابية للسهرات."],
+["أسورة جوج ذهبية مرصعة بالكريستال بسلسلة مزدوجة","accessories",220,310,imgs.a1,["مقاس موحد"],"إكسسوار نسائي ذهبي أنيق مرصع بالكريستال مع سلسلة مزدوجة."],
+["نيفيا بيرل اند بيوتي مزيل عرق رول أون 72 ساعة","creams",115,150,imgs.c1,["50ml"],"حماية 72 ساعة بخلاصة اللؤلؤ بدون كحول لبشرة ناعمة."],
+["كريم فيتامين سي لتفتيح ونضارة البشرة","creams",280,390,imgs.c2,["50ml","100ml"],"كريم غني بفيتامين C لتوحيد لون البشرة وإشراقة فورية."],
+["طقم كاجوال قطعتين بليزر وبنطلون","sets",780,1100,imgs.s1,["S","M","L"],"طقم عملي وأنيق مناسب للعمل والخروجات اليومية."],
+["بلوزة شيفون بأكمام منفوشة","tops",320,480,imgs.t1,["XS","S","M","L"],"بلوزة شيفون عصرية بتصميم أنثوي ناعم."],
+["شنطة يد جلد مبطن بسلسلة ذهبية","bags",390,550,imgs.b1,["مقاس موحد"],"حقيبة كتف أنيقة بتصميم كلاسيكي فاخر."],
+["حذاء كعب عالي كلاسيك مريح","shoes",520,750,imgs.sh1,["37","38","39","40"],"كعب متوازن يوفر الراحة والثبات طوال اليوم."],
+["فستان صيفي مشجر بقصة كلوش","dresses",490,720,imgs.d2,["S","M","L","XL"],"فستان خفيف ومريح بألوان مبهجة للصيف."],
+["كريم مرطب عميق بحمض الهيالورونيك","creams",240,320,imgs.c3,["50ml","100ml"],"ترطيب مكثف يدوم 48 ساعة لجميع أنواع البشرة."],
+["كريم ليلي بالكولاجين لمقاومة التجاعيد","creams",340,460,imgs.c4,["50ml"],"يجدد خلايا البشرة ويشدها أثناء النوم."],
+["عقد ذهبي ناعم متعدد الطبقات","accessories",185,260,imgs.a2,["مقاس موحد"],"عقد بطبقات رقيقة يناسب الإطلالات اليومية."],
+["أقراط لؤلؤ عصرية مطلية بالذهب","accessories",145,200,imgs.a3,["مقاس موحد"],"أقراط خفيفة الوزن بلمسة راقية."],
+["تيشيرت قطن أوفر سايز عصري","tops",240,350,imgs.t2,["S","M","L","XL"],"قطن 100% ناعم بقصة واسعة مريحة."],
+["طقم رياضي مريح للجيم والمنزل","sets",580,820,imgs.s2,["S","M","L"],"قماش مرن يسمح بمرور الهواء."],
+["حقيبة كروس صغيرة للخروجات","bags",290,410,imgs.b2,["مقاس موحد"],"حقيبة عملية بحزام قابل للتعديل."],
+["حذاء رياضي أبيض خفيف وعصري","shoes",490,690,imgs.sh2,["37","38","39","40"],"نعل مرن مريح للمشي الطويل."],
+["فستان ميدي شيفون أنيق","dresses",540,760,imgs.d3,["S","M","L","XL"],"فستان ميدي بتفاصيل ناعمة وخامة خفيفة."],
+["فستان كاجوال قطني برباط خصر","dresses",430,600,imgs.d4,["S","M","L","XL"],"مناسب للجامعة والمشاوير اليومية."],
+["كريم واقي شمس SPF 50+ حماية فائقة","creams",295,390,imgs.c2,["50ml","75ml"],"حماية عالية غير دهنية ومقاومة للماء."]
+];
+
+const products=[];
+for(let i=0;i<50;i++){
+const s=seed[i%seed.length];
+const round=Math.floor(i/seed.length);
+const title=round===0?s[0]:`${s[0]} (${round+1})`;
+const price=s[2]+round*15;
+const oldPrice=s[3]+round*20;
+const discount=Math.round(((oldPrice-price)/oldPrice)*100);
+products.push({id:i+1,title,category:s[1],price,oldPrice,discount,image:s[4],sizes:s[5],desc:s[6],sold:`${(1.1+(i%9)*0.3).toFixed(1)}k+`});
+}
+
+let currentCategory='all',cart=[],wishlist=[],discountRate=0,selectedModalProduct=null,selectedModalSize=null,showingWishlistOnly=false;
+
+function focusSearch(){
+window.scrollTo({top:0,behavior:'smooth'});
+const input=document.getElementById('searchInput');
+input.focus();
+}
+
+function renderFlashSale(){
+document.getElementById('flashSaleGrid').innerHTML=products.slice(0,4).map(p=>`
+<div onclick="openProductModal(${p.id})" class="cursor-pointer border border-gray-100 rounded-lg p-2 bg-white">
+<div class="relative aspect-[3/4] rounded overflow-hidden mb-1.5 bg-gray-100">
+<img src="${p.image}" onerror="this.onerror=null;this.src='${imgs.d1}';" class="w-full h-full object-cover">
+<span class="absolute top-1.5 right-1.5 badge-flash text-white text-[10px] font-black px-1.5 py-0.5 rounded">-${p.discount}%</span>
+</div>
+<p class="text-[11px] font-semibold line-clamp-1 mb-1">${p.title}</p>
+<div class="flex items-baseline gap-1.5"><span class="text-rose-600 font-black text-sm">${p.price} ج.م</span><span class="text-gray-400 text-[10px] line-through">${p.oldPrice}</span></div>
+</div>`).join('');
+}
+
+function renderProducts(){
+const q=document.getElementById('searchInput').value.trim().toLowerCase();
+const sort=document.getElementById('sortSelect').value;
+let list=products.filter(p=>{
+if(showingWishlistOnly)return wishlist.includes(p.id);
+const okCat=currentCategory==='all'?true:currentCategory==='sale'?p.discount>=28:p.category===currentCategory;
+const okQ=!q||p.title.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q);
+return okCat&&okQ;
+});
+if(sort==='price-low')list.sort((a,b)=>a.price-b.price);
+if(sort==='price-high')list.sort((a,b)=>b.price-a.price);
+if(sort==='discount')list.sort((a,b)=>b.discount-a.discount);
+document.getElementById('productsCountLabel').innerText=`(${list.length} منتج)`;
+const grid=document.getElementById('productsGrid');
+if(!list.length){grid.innerHTML='<div class="col-span-full text-center py-10 text-gray-500 font-bold">لا توجد منتجات مطابقة.</div>';return;}
+grid.innerHTML=list.map(p=>`
+<div class="bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100 flex flex-col justify-between">
+<div class="relative aspect-[3/4] bg-gray-100 overflow-hidden">
+<img onclick="openProductModal(${p.id})" src="${p.image}" onerror="this.onerror=null;this.src='${imgs.d1}';" class="w-full h-full object-cover cursor-pointer">
+<span class="absolute top-2 right-2 bg-black text-white text-[11px] font-bold px-2 py-0.5">-${p.discount}%</span>
+<button onclick="toggleWishlist(${p.id})" class="absolute top-2 left-2 bg-white/90 w-8 h-8 rounded-full flex items-center justify-center shadow-sm"><i class="${wishlist.includes(p.id)?'fas fa-heart text-rose-600':'far fa-heart text-gray-700'}"></i></button>
+<button onclick="quickAdd(${p.id})" class="absolute bottom-2 inset-x-2 bg-white/95 hover:bg-black hover:text-white text-black font-bold text-xs py-1.5 rounded shadow">+ إضافة سريعة</button>
+</div>
+<div class="p-2.5">
+<h3 onclick="openProductModal(${p.id})" class="text-xs sm:text-sm font-semibold line-clamp-1 cursor-pointer mb-1">${p.title}</h3>
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1.5"><span class="font-black text-sm text-gray-900">${p.price} ج.م</span><span class="text-[11px] text-gray-400 line-through">${p.oldPrice}</span></div>
+<span class="text-[10px] text-gray-500">بيع ${p.sold}</span>
+</div>
+</div>
+</div>`).join('');
+}
+
+function filterCategory(cat,scroll=false){
+showingWishlistOnly=false;currentCategory=cat;
+document.querySelectorAll('.cat-btn').forEach(b=>{
+b.classList.toggle('text-black',b.dataset.cat===cat);
+b.classList.toggle('border-b-2',b.dataset.cat===cat);
+b.classList.toggle('border-black',b.dataset.cat===cat);
+b.classList.toggle('text-gray-500',b.dataset.cat!==cat&&b.dataset.cat!=='sale');
+});
+const names={all:'جميع المنتجات',dresses:'فساتين نسائية',creams:'كريمات وعناية بالبشرة ✨',accessories:'إكسسوارات نسائية',tops:'بلوزات وتيشيرتات',sets:'أطقم كاجوال',bags:'شنط وحقائب',shoes:'أحذية',sale:'تخفيضات وعروض خاصة'};
+document.getElementById('currentCategoryTitle').innerText=names[cat]||'جميع المنتجات';
+renderProducts();
+if(scroll)document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function handleSearch(){showingWishlistOnly=false;renderProducts();}
+function toggleWishlist(id){
+wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];
+document.getElementById('wishlistCount').innerText=wishlist.length;
+showToast(wishlist.includes(id)?'تمت الإضافة للمفضلة ❤️':'تمت الإزالة من المفضلة');
+renderProducts();
+}
+function toggleWishlistView(){
+showingWishlistOnly=!showingWishlistOnly;
+document.getElementById('currentCategoryTitle').innerText=showingWishlistOnly?'قائمة المفضلة ❤️':'جميع المنتجات';
+renderProducts();
+}
+function openProductModal(id){
+const p=products.find(x=>x.id===id);if(!p)return;
+selectedModalProduct=p;selectedModalSize=p.sizes[0];
+document.getElementById('modalImg').src=p.image;
+document.getElementById('modalTitle').innerText=p.title;
+document.getElementById('modalPrice').innerText=p.price+' ج.م';
+document.getElementById('modalOldPrice').innerText=p.oldPrice+' ج.م';
+document.getElementById('modalBadge').innerText='خصم '+p.discount+'%';
+document.getElementById('modalDesc').innerText=p.desc;
+renderModalSizes();
+const m=document.getElementById('productModal');m.classList.remove('hidden');m.classList.add('flex');
+}
+function renderModalSizes(){
+document.getElementById('modalSizes').innerHTML=selectedModalProduct.sizes.map(s=>`<button onclick="selectedModalSize='${s}';renderModalSizes()" class="px-3 py-1 text-xs font-bold border rounded ${selectedModalSize===s?'bg-black text-white border-black':'border-gray-300'}">${s}</button>`).join('');
+}
+function closeProductModal(){const m=document.getElementById('productModal');m.classList.add('hidden');m.classList.remove('flex');}
+function addFromModal(){if(selectedModalProduct){addToCart(selectedModalProduct.id,selectedModalSize);closeProductModal();}}
+function quickAdd(id){const p=products.find(x=>x.id===id);if(p)addToCart(id,p.sizes[0]);}
+function addToCart(id,size){
+const p=products.find(x=>x.id===id);if(!p)return;
+const i=cart.findIndex(x=>x.id===id&&x.size===size);
+if(i>-1)cart[i].qty++;else cart.push({...p,size,qty:1});
+updateCartUI();showToast('تمت الإضافة لحقيبة التسوق 🛍️');
+}
+function updateQty(idx,d){cart[idx].qty+=d;if(cart[idx].qty<=0)cart.splice(idx,1);updateCartUI();}
+function updateCartUI(){
+document.getElementById('cartCount').innerText=cart.reduce((s,x)=>s+x.qty,0);
+const box=document.getElementById('cartItemsContainer');
+box.innerHTML=cart.length?cart.map((x,i)=>`<div class="flex gap-3 bg-white p-2 rounded border"><img src="${x.image}" class="w-14 h-18 object-cover rounded"><div class="flex-1"><h4 class="text-xs font-bold line-clamp-1">${x.title}</h4><span class="text-[10px] text-gray-500">${x.size}</span><div class="flex justify-between items-center mt-2"><span class="text-xs font-black text-rose-600">${x.price*x.qty} ج.م</span><div class="flex items-center border rounded"><button onclick="updateQty(${i},-1)" class="px-2">-</button><span class="px-2 text-xs font-bold">${x.qty}</span><button onclick="updateQty(${i},1)" class="px-2">+</button></div></div></div></div>`).join(''):'<div class="text-center py-12 text-gray-400 font-bold">الحقيبة فارغة حالياً</div>';
+const sub=cart.reduce((s,x)=>s+x.price*x.qty,0),disc=Math.round(sub*discountRate);
+document.getElementById('cartSubtotal').innerText=sub+' ج.م';
+document.getElementById('discountRow').classList.toggle('hidden',!(discountRate>0&&sub>0));
+document.getElementById('cartDiscount').innerText='-'+disc+' ج.م';
+document.getElementById('cartTotal').innerText=(sub-disc)+' ج.م';
+}
+function applyPromo(){
+const c=document.getElementById('promoInput').value.trim().toUpperCase(),m=document.getElementById('promoMessage');
+m.classList.remove('hidden');
+if(c==='WELCOME20'){discountRate=0.2;m.innerText='تم تفعيل خصم 20%!';m.className='text-xs text-green-600 font-bold';}
+else{discountRate=0;m.innerText='الكود الصحيح: WELCOME20';m.className='text-xs text-rose-600 font-bold';}
+updateCartUI();
+}
+function toggleCart(){const d=document.getElementById('cartDrawer');d.classList.toggle('hidden');d.classList.toggle('flex');if(!d.classList.contains('hidden'))updateCartUI();}
+function checkoutOrder(){if(!cart.length){showToast('أضيفي منتجات أولاً!');return;}alert('تم استلام طلبك من Amar store بنجاح!');cart=[];discountRate=0;updateCartUI();toggleCart();}
+function showToast(t){const el=document.getElementById('toast');el.innerText=t;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2000);}
+renderFlashSale();renderProducts();
+</script>
+</body>
+</html>
